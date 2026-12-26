@@ -1,0 +1,19 @@
+test_01_unauthenticated_and_roles (test_api.API.test_01_unauthenticated_and_roles) ... ok
+test_02_csrf_and_survey (test_api.API.test_02_csrf_and_survey) ... ok
+test_03_admin_and_revocation (test_api.API.test_03_admin_and_revocation) ... ok
+test_04_evidence_and_route (test_api.API.test_04_evidence_and_route) ... ok
+test_05_assignment_and_password_change (test_api.API.test_05_assignment_and_password_change) ... ok
+test_fail_and_pass (test_engine.Rules.test_fail_and_pass) ... ok
+test_route (test_engine.Rules.test_route) ... ok
+test_uncertainty_boundary (test_engine.Rules.test_uncertainty_boundary) ... ok
+test_unknown_not_pass (test_engine.Rules.test_unknown_not_pass) ... ok
+test_unknown_without_evidence (test_engine.Rules.test_unknown_without_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.141s
+
+OK
+
+Static JavaScript syntax: PASS
+Python compilation: PASS
+Browser walkthrough: NOT RUN (Chromium binary unavailable in build environment). Optional model inference: NOT RUN (weights/dependencies not installed).

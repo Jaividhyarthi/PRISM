@@ -1,0 +1,5 @@
+# Separate optional environment; weights NOT bundled. Follow model licenses.
+torch
+transformers>=5.0
+pillow>=10.4
+numpy

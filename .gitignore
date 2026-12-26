@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+screenshots/
+model_output/
+depth_output/

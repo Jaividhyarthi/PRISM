@@ -1,0 +1,32 @@
+name: PRISM checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          pip install -r requirements.txt playwright
+          playwright install --with-deps chromium
+      - name: API and rules
+        run: python -m unittest discover -s tests -v
+      - name: JS syntax
+        run: node --check static/app.js
+      - name: Browser walkthrough
+        run: |
+          PRISM_DATA="$(mktemp -d)" python server.py > /tmp/prism-server.log 2>&1 &
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8765/api/config && break; sleep 1; done
+          python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prism-browser-preview
+          path: screenshots/
